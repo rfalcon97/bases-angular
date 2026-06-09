@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, output, signal } from '@angular/core';
 import { Character } from '../../../interfaces/character.interface';
 
 @Component({
@@ -8,10 +8,12 @@ import { Character } from '../../../interfaces/character.interface';
 export class CharacterAdd {
   name = signal('');
   power = signal(0);
+  newCharacter = output<Character>();
 
   addCharacter() {
     console.log(this.name(), this.power());
     if (!this.name() || !this.power() || this.power() <= 0) return;
+
     const newCharacter: Character = {
       id: Math.floor(Math.random() * 10000),
       name: this.name(),
@@ -19,7 +21,7 @@ export class CharacterAdd {
     };
 
     // this.characters.update((list) => [...list, newCharacter]);
-    console.log({ newCharacter });
+    this.newCharacter.emit(newCharacter);
     this.resetFields();
   }
 
